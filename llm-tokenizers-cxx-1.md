@@ -45,14 +45,14 @@ I then remembered several years ago, I read Russ Cox’s great notes about doing
 
 RE2 is small. It [supports Unicode regexps](https://github.com/google/re2/blob/b025c6a3ae05995660e3b882eb3277f4399ced1a/re2/testing/re2_test.cc#L1383-L1409).  More importantly, I can build it using CMake for both my macOS and iOS (Simulator)!  The following commands builds RE2 for the host.
 
-```
+```bash
 cmake -B b -S . -DCMAKE_INSTALL_PREFIX=b/install
 cmake —build b —target install
 ```
 
 The following commands builds RE2 for iOS Simulator. You can change `iphonesimulator` into `iphones` to make it build for iOS devices.
 
-```
+```bash
 cmake -B build-ios -S . \
       -DCMAKE_SYSTEM_NAME=iOS \
       -DCMAKE_OSX_SYSROOT="$(xcodebuild -version -sdk iphonesimulator  Path)" \
@@ -67,7 +67,7 @@ cmake --build build-ios --target install
 
 The following Python code is copy-n-pasted from the Transformers’ tokenzier repository.
 
-```
+```python
 import regex as re
 
 pat = re.compile(
@@ -95,7 +95,7 @@ token=" 世界你好真实好的很啊"
 
 The following is the corresponding C++ code. **I removed the sub-regexp `\s+(?!\S`, because RE2 cannot parse it and I have no idea what it means.**
 
-```
+```c++
 #include <string>
 #include <iostream>
 #include <re2/re2.h>
@@ -119,9 +119,9 @@ int main() {
 
 The following command builds it and links the RE2 static libarary.
 
-```
-clang++ -std=c++20 b.cc **\
-** -I ~/w/re2/b/install/include \
+```bash
+clang++ -std=c++20 b.cc \
+ -I ~/w/re2/b/install/include \
  -L ~/w/re2/b/install/lib -lre2 -o b
 ```
 
