@@ -115,3 +115,6 @@ https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba6159
 `](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L502) does nothing.
             - [`no_split_token = set(self.unique_no_split_tokens)`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L516) returns `{}`
             - [`tokens = self.tokens_trie.split(text)`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#LL517C15-L517C15) returns `['zero one two three four']`
+            - [`tokenized_text = []`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L539)
+            - [`tokenized_text.extend(self._tokenize(token))`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L547)
+              - [`GPT2Tokenizer._tokenize`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#L296-L304)
