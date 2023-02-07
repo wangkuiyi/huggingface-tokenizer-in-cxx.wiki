@@ -1,6 +1,6 @@
 # LLM Tokenziers in C++ (1): Unicode Regexp
 
-Previous: https://github.com/wangkuiyi/gpt2cpp/wiki/llms-tokenizers-cxx-0-python-to-cxx
+[LLM Tokenizers in C++ (0): Port from Python](https://github.com/wangkuiyi/gpt2cpp/wiki/LLM-Tokenzier-in-C---(0):-Port-from-Python)
 
 ## Regexp for Unicode
 
