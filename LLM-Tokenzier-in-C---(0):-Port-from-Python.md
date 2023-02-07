@@ -92,4 +92,6 @@ My purpose is to use pdb to trace into the function call to `tknzr("zero one two
 python -m pdb t.py
 ```
 
-https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2452-L2539
+- [`PreTrainedTokenizerBase.__call__`](
+https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2452-L2539)
+  - [`PreTrainedTokenizerBase._switch_to_input_mode`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L3564-L3568) is an empty implementation
