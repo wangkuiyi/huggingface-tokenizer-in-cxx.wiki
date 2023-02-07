@@ -1,4 +1,4 @@
-# LLM Tokenzier in C++ (0): 
+# LLM Tokenzier in C++ (0): Port from Python
 
 ## Why Tokenizer in C++
 
