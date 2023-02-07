@@ -88,15 +88,23 @@ My purpose is to use pdb to trace into the function call to `tknzr("zero one two
 
 ## Class Hierarchy
 
+Before showing the tracing result, it would be helpful to understand the class hierarchy.
+
 1. [`class GPT2Tokenizer(PreTrainedTokenizer):`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#LL104C12-L104C12)
 
 1. [`class PreTrainedTokenizer(PreTrainedTokenizerBase):`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#LL333C7-L333C26)
 
+1. [`class PreTrainedTokenizerBase(SpecialTokensMixin, PushToHubMixin):`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L1476)
+
 ## Trace
+
+Running the above driver script using the following command
 
 ```bash
 python -m pdb t.py
 ```
+
+reveals the following calling chain:
 
 - [`PreTrainedTokenizerBase.__call__`](
 https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2452-L2539)
@@ -118,3 +126,5 @@ https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba6159
             - [`tokenized_text = []`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L539)
             - [`tokenized_text.extend(self._tokenize(token))`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L547)
               - [`GPT2Tokenizer._tokenize`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#L296-L304)
+
+Here we reached `GPT2Tokenizer._tokenize`. And before this invocation, all above stack frames do basically nothing.
