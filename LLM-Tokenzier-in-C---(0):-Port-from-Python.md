@@ -108,3 +108,10 @@ https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba6159
         - Runs [`truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#LL2399C13-L2399C69)
         - Runs [`return padding_strategy, truncation_strategy, max_length=None, kwargs={}`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2450)
       - [`PreTrainedTokenizer._encode_plus`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L593-L669)
+        - [nested function `get_input_ids`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L614C33-L638)
+          - [`PreTrainedTokenizer.tokenize`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L481-L549)
+            - `all_special_tokens_extended = {'<|endoftext|>': AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=True)}`
+            - [`text, kwargs = self.prepare_for_tokenization(text, **kwargs)
+`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L502) does nothing.
+            - [`no_split_token = set(self.unique_no_split_tokens)`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#L516) returns `{}`
+            - [`tokens = self.tokens_trie.split(text)`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#LL517C15-L517C15) returns `['zero one two three four']`
