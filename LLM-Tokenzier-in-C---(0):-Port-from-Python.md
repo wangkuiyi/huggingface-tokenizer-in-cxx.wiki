@@ -20,7 +20,7 @@ Therefore, I decided to translate HuggingFace’s GPT2 tokenizer from Python to 
 
 In order to figure out which part of the HuggingFace’s Python tokenizer project is what I need to port, I worte a simple Python script that calls the tokenizer, used `pdb` to step into the functions calls.  Then I noticed that [this eight-line Python method](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#L296-L304) is all what I need to translate if I am gonna run the GPT2 model.
 
-```
+```python
     def _tokenize(self, text):
         """Tokenize a string."""
         bpe_tokens = []
@@ -35,6 +35,61 @@ In order to figure out which part of the HuggingFace’s Python tokenizer projec
 From the above code snippet, we can see it does three things:
 
 1. Roughly segment the input text using regular expression matching by calling `re.findall`.
-1. For each candidate token, maps BPE control 
+1. Maps control bytes, b, in each candidate token into 255+b.
+1. Maps each candidate token into one or more BPE tokens.
 
-offers steps for an [editable install](https://huggingface.co/docs/transformers/installation#editable-install). Following this guide, I git-cloned the source code, and added print invocations here and there in the Python source code to understand what the code is doing. I can also run a simple Python script using pdb to trace the chain of function calls.
+In some successive notes, I will explain how I port this three steps.  In the rest of this article, I will describe how I identified that the above function is all what I need to port.
+
+## Install HuggingFace Transformers from Source Code
+
+I git-cloned the HuggingFace's Transformers repository.
+
+```bash
+git clone https://github.com/huggingface/transformers
+```
+
+I followed the section
+ [Editable Install](https://huggingface.co/docs/transformers/installation#editable-install), I ran the following command
+
+```
+cd transformers
+pip install -e .
+```
+
+This process might complain about non-exisitng dependencies. Just install them.  After this process, we should be able to import `transformers`.
+
+```bash
+python -c 'import transformers'
+```
+
+## Drafting a Driving Script
+
+I wrote this script `t.py` to tokenize a string as the following.
+
+```python
+import transformers
+import builtins
+from os import path
+
+def load_gpt2_tokenizer() -> transformers.GPT2Tokenizer:
+  builtins.open, tmp_open = open, builtins.open
+  gpt2_dir = "/Users/y/w/gpt2cpp/assets"
+  tokenizer = transformers.GPT2Tokenizer(
+      vocab_file=path.join(gpt2_dir, 'vocab.json'),
+      merges_file=path.join(gpt2_dir, 'merges.txt'))
+  builtins.open = tmp_open
+  return tokenizer
+
+tknzr = load_gpt2_tokenizer()
+print(tknzr("zero one two three four"))
+```
+
+My purpose is to use pdb to trace into the function call to `tknzr("zero one two three four")`.
+
+## Trace
+
+```bash
+python -m pdb t.py
+```
+
+https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2452-L2539
