@@ -86,6 +86,12 @@ print(tknzr("zero one two three four"))
 
 My purpose is to use pdb to trace into the function call to `tknzr("zero one two three four")`.
 
+## Class Hierarchy
+
+1. [`class GPT2Tokenizer(PreTrainedTokenizer):`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#LL104C12-L104C12)
+
+1. [`class PreTrainedTokenizer(PreTrainedTokenizerBase):`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils.py#LL333C7-L333C26)
+
 ## Trace
 
 ```bash
