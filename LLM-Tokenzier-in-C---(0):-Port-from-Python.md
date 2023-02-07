@@ -100,3 +100,4 @@ https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba6159
       - [`PreTrainedTokenizerBase._get_padding_truncation_strategies`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2314-L2450)
         - Runs [`padding_strategy = PaddingStrategy.DO_NOT_PAD`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2372)
         - Runs [`truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#LL2399C13-L2399C69)
+        - Runs [`return padding_strategy, truncation_strategy, max_length=None, kwargs={}`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2450)
