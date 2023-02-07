@@ -14,4 +14,27 @@ A pretrained model only performs properly if you feed it an input that was token
 
 This guide also explains the three main types of tokenizers used with Transformer models: byte-pair encoding (BPE), WordPiece, and SentencePiece.  
 
-Therefore, I decided to translate HuggingFace’s GPT2 tokenizer from Python to C++. HuggingFace’s Python tokenizer project offers steps for an [editable install](https://huggingface.co/docs/transformers/installation#editable-install). Following this guide, I git-cloned the source code, and added print invocations here and there in the Python source code to understand what the code is doing. I can also run a simple Python script using pdb to trace the chain of function calls.
+Therefore, I decided to translate HuggingFace’s GPT2 tokenizer from Python to C++.
+
+## What to Port
+
+In order to figure out which part of the HuggingFace’s Python tokenizer project is what I need to port, I worte a simple Python script that calls the tokenizer, used `pdb` to step into the functions calls.  Then I noticed that [this eight-line Python method](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/models/gpt2/tokenization_gpt2.py#L296-L304) is all what I need to translate if I am gonna run the GPT2 model.
+
+```
+    def _tokenize(self, text):
+        """Tokenize a string."""
+        bpe_tokens = []
+        for token in re.findall(self.pat, text):
+            token = "".join(
+                self.byte_encoder[b] for b in token.encode("utf-8")
+            )  # Maps all our bytes to unicode strings, avoiding control tokens of the BPE (spaces in our case)
+            bpe_tokens.extend(bpe_token for bpe_token in self.bpe(token).split(" "))
+        return bpe_tokens
+```
+
+From the above code snippet, we can see it does three things:
+
+1. Roughly segment the input text using regular expression matching by calling `re.findall`.
+1. For each candidate token, maps BPE control 
+
+offers steps for an [editable install](https://huggingface.co/docs/transformers/installation#editable-install). Following this guide, I git-cloned the source code, and added print invocations here and there in the Python source code to understand what the code is doing. I can also run a simple Python script using pdb to trace the chain of function calls.
