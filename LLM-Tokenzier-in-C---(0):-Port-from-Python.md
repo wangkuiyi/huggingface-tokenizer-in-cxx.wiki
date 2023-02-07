@@ -95,3 +95,4 @@ python -m pdb t.py
 - [`PreTrainedTokenizerBase.__call__`](
 https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2452-L2539)
   - [`PreTrainedTokenizerBase._switch_to_input_mode`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L3564-L3568) is an empty implementation
+  - [`PreTrainedTokenizerBase._call_one`](https://github.com/huggingface/transformers/blob/5b49376202863d3798d2ff8a8ba61590542a1141/src/transformers/tokenization_utils_base.py#L2541-L2581)
