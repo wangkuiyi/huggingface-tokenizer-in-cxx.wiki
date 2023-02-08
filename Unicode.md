@@ -81,5 +81,33 @@ Converting this binary number into decimal, we get
 
 Google tells us 30410 **is** the codepoint of `益`!
 
+## From `char` to `wchar_t`
+
+Given that the character `益` takes a value that requires more than one byte, and the C/C++ type `char` takes only one byte, it is illegal to assign a multi-byte Unicode codepoint to a `char`-typed variables.  The following line of code will cause the C++ compiler error.
+
+```c++
+char c = '益'; // character too large for enclosing character literal type
+```
+
+Therefore, to fully support Unicode, C/C++ needs a new character type, which takes four bytes -- the longest UTF-8 codepoint takes four bytes.  This is `wchar_t`.
+
+However, changing only `char` into `wchar_t` is not enough.  The following code give us the same error.
+
+```
+wchar_t c =  '益';  // character too large for enclosing character literal type
+```
+
+This is because the literal syntax (`' '`) is for defining a `char` rather than a `wchar_t`.  We need the `L`-prefix to mark that the letter takes four bytes.
+
+```
+wchar_t c = L'益';  // This works!
+```
+
+And we have `sizeof(c) == 4` on Linux, macOS, and other POSIX-compatible systems. It is 2 on Windows, but that is due to a POSIX-incompatibility issue.
+
+## From `std::string` to `std::string`
+
+
+
 
 
