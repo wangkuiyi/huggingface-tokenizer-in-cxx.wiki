@@ -144,6 +144,23 @@ and gives
 
 We do not have to manually decoding it by looking up the UTF-8 prefix table.
 
+The following functions encode wstring in UTF-8 and decode UTF-8 encoded char-string to wstring.
+
+```c++
+#include <string>
+#include <codecvt>
+
+std::wstring utf8_to_wstring (const std::string& str) {
+    std::wstring_convert<std::codecvt_utf8<wchar_t>> myconv;
+    return myconv.from_bytes(str);
+}
+
+std::string wstring_to_utf8 (const std::wstring& str) {
+    std::wstring_convert<std::codecvt_utf8<wchar_t>> myconv;
+    return myconv.to_bytes(str);
+}
+```
+
 ## Python versus C++
 
 However, Python3 string `"Hi 益"` is UTF-8 encoded, so it takes as much as `s.size()==6` bytes. But `sys.getsizeof("Hi 益"))` will give a number larger than 6, because there are other overheads in a Python string.
