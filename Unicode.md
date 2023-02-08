@@ -120,11 +120,13 @@ std::wstring w = L"Hi 益";
 
 We know `s.size()==6`. But `w.size()==4` where 4 is the number of Unicode codepoints.
 
-**Python's `len(w)` also give 4, the number of Unicode codepoints.**
+Python's `len(w)` also gives 4, the number of Unicode codepoints.
 
 ```python
 print(len("Hi 益")) # prints 4
 ```
 
+The above C++ variable `w` saves four four-byte un-encoded/raw Unicode codepoints, so it takes 4 x 4 = 16 bytes.
 
+However, Python3 string `"Hi 益"` is UTF-8 encoded, so it takes as much as `s.size()==6` bytes. But `sys.getsizeof("Hi 益"))` will give a number larger than 6, because there are other overheads in a Python string.
 
