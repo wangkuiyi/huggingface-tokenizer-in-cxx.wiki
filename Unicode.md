@@ -51,12 +51,16 @@ Look up the above ASCII table, we can see that 111 is `o` and 108 is `l`. The re
 
 Converting the decimal values into binary, we get:
 
+```
 195 = 11000011
 169 = 10101001
+```
 
 As told by the above UTF-8 encoding table, the prefixes, 110 and 10, match the case of a two-byte codepoint.  So, we can go on taking the parts marked by `x` in the table and put them together.
 
+```
 00011 101001
+```
 
 Converting this binary number into decimal, we get
 
