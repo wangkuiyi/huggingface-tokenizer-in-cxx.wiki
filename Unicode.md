@@ -128,5 +128,23 @@ print(len("Hi 益")) # prints 4
 
 The above C++ variable `w` saves four four-byte un-encoded/raw Unicode codepoints, so it takes 4 x 4 = 16 bytes.
 
+The following code snippet prints each codepoint.
+
+```c++
+  for(size_t i = 0; i < text.size(); ++i) {
+    std::cout << " " << static_cast<uint32_t>(text[i]);
+  }
+```
+
+and gives
+
+```
+72 105 32 30410
+```
+
+We do not have to manually decoding it by looking up the UTF-8 prefix table.
+
+## Python versus C++
+
 However, Python3 string `"Hi 益"` is UTF-8 encoded, so it takes as much as `s.size()==6` bytes. But `sys.getsizeof("Hi 益"))` will give a number larger than 6, because there are other overheads in a Python string.
 
