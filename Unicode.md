@@ -165,3 +165,4 @@ std::string wstring_to_utf8 (const std::wstring& str) {
 
 However, Python3 string `"Hi 益"` is UTF-8 encoded, so it takes as much as `s.size()==6` bytes. But `sys.getsizeof("Hi 益"))` will give a number larger than 6, because there are other overheads in a Python string.
 
+This means that in Python3, a character is a byte-string containing one and only one UTF-8 encoded Unicode codepoint. As a character is a string, there is no need to use different syntax for character and string literals. Therefore, in Python, both `''` and `""` are used to denote a string and a character.
