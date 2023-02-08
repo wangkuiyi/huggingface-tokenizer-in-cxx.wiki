@@ -27,46 +27,59 @@ When we use a modern text editor to type C++ source code, all string literals ar
 Consider the following source code.
 
 ```c++
-std::string s = "olé";
+std::string text = "Hi 益";
 ```
 
-The first two letters, `o` and `e`, are in ASCII, so each of them takes one byte in an UTF-8 encoded string.  We are curious to know how many bytes the letter `é` takes in this UTF-8 string.
+The first three letters, `Hi`, `i` and ` `, are in ASCII. So each of them takes one byte in an UTF-8 encoded string.  We are curious to know how many bytes the letter `益` takes in this UTF-8 string.
 
 Let us do the following anatomy.
 
 ```c++
-strlen(s.c_str()) // returns 4
-s.size()          // returns 5
+strlen(s.c_str()) // returns 6
+s.size()          // returns 6
 ```
 
-We know that `std::string` is an alias of `basic_string<char>`, which represents a sequence of `char`s.  In the above example, `s.size()` includes the terminator `\0`, which is in ASCII because its in the range [0,127], and is, of course, a valid Unicode codepoint.  The rest four `char`s matches `strlen(s.c_str())==4`.
+We know that `std::string` is an alias of `basic_string<char>`, which represents a sequence of `char`s, where each `char` takes 8 bits and the high-bit must have the value `0`.  In the above example, because `s.size==6`, and the first three letters take 3 bytes, so `益` must take the rest 3 bytes.
 
-If we print these five bytes (`char`s) one-by-one, we get
+The following code snippet prints each of these six bytes:
 
-```
-111 108 195 169 0
-```
-
-Look up the above ASCII table, we can see that 111 is `o` and 108 is `l`. The rest two bytes, 195 and 169, before the terminator `\0` must corresponds to the character `é`.  Let us verify the hypothesis.
-
-Converting the decimal values into binary, we get:
-
-```
-195 = 11000011
-169 = 10101001
+```c++
+  for(size_t i = 0; i < text.size(); ++i) {
+    std::cout << " " << static_cast<unsigned int>(static_cast<unsigned char>(text[i]));
+  }
 ```
 
-As told by the above UTF-8 encoding table, the prefixes, 110 and 10, match the case of a two-byte codepoint.  So, we can go on taking the parts marked by `x` in the table and put them together.
+It gives us:
 
 ```
-00011 101001
+72 105 32 231 155 138
+```
+
+Look up the above ASCII table, we can see 
+
+- 72 is `H`
+- 105 is `i`
+- 32 is ` ` (the whitespace)
+
+Converting the decimal values of the rest three bytes into binary, we get:
+
+```
+231 = 11100111
+155 = 10011011
+138 = 10001010
+```
+
+As told by the above UTF-8 encoding table, the three prefixes, 1110, 10, and 10, match the case of a three-byte codepoint.  So, we remove the three prefixes and put the rest together.
+
+```
+0111 011011 001010
 ```
 
 Converting this binary number into decimal, we get
 
-233
+30410
 
-Google tells us 233 **is** the codepoint of `é`!
+Google tells us 30410 **is** the codepoint of `益`!
 
 
 
