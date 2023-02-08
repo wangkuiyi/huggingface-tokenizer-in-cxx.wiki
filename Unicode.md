@@ -105,9 +105,26 @@ wchar_t c = L'益';  // This works!
 
 And we have `sizeof(c) == 4` on Linux, macOS, and other POSIX-compatible systems. It is 2 on Windows, but that is due to a POSIX-incompatibility issue.
 
-## From `std::string` to `std::string`
+## From `std::string` to `std::wstring`
 
+`std::string` is `std::basic_string<char>`, and `std::wstring` is `std::basic_string<wchar_t>`.
 
+C++ compilers prevents us from assigning non L-prefixed string literals to `std::wstring` as it prevents assigning L-prefixed literals to `std::string`.
+
+The following works:
+
+```
+std::string s = "Hi 益";
+std::wstring w = L"Hi 益";
+```
+
+We know `s.size()==6`. But `w.size()==4` where 4 is the number of Unicode codepoints.
+
+**Python's `len(w)` also give 4, the number of Unicode codepoints.**
+
+```python
+print(len("Hi 益")) # prints 4
+```
 
 
 
