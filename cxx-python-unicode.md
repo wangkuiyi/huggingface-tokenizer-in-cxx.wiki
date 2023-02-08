@@ -165,6 +165,16 @@ std::string wstring_to_utf8 (const std::wstring& str) {
 
 ## Python versus C++
 
-However, Python3 string `"Hi 益"` is UTF-8 encoded, so it takes as much as `s.size()==6` bytes. But `sys.getsizeof("Hi 益"))` will give a number larger than 6, because there are other overheads in a Python string.
+Python has two data types `str` and `bytes`.  A string literal has type `str`, which behave like `std::wstring` in terms that `len(s:str)` returns the number of Unicode codepoints.  By UTF-8 encoding a string, we converts `str` into `bytes`, which behave more like `std::string` as it is a sequence of bytes.  The following example tells more details.
 
-This means that in Python3, a character is a byte-string containing one and only one UTF-8 encoded Unicode codepoint. As a character is a string, there is no need to use different syntax for character and string literals. Therefore, in Python, both `''` and `""` are used to denote a string and a character.
+```python
+s = "Hi 益"
+print(type(s))  # str
+print(len(s))   # 4
+print([ord(c) for c in s]) # [72, 105, 32, 30410]
+
+b = s.encode('utf-8')
+print(type(b))  # bytes
+print(len(b))   # 6
+print([i for i in b]) # [72, 105, 32, 231, 155, 138]
+```
