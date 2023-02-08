@@ -10,7 +10,7 @@ How many bytes does a Unicode codepoint take? It various with how we encode the 
 
 <img width="738" alt="Screenshot 2023-02-07 at 5 08 03 PM" src="https://user-images.githubusercontent.com/1548775/217402628-3f7c2d96-d2bb-41aa-a581-040193eb298d.png">
 
-### UTF-8 is Compatible with ASCII
+## One-byte UTF-8 is ASCII
 
 The one-byte case is for ASCII codepoints. ASCII codepoints range from 0 to 127, which means that if we use 8-bits to save an ASCII codepoint, the high bit has the value 0. Therefore, in UTF-8 encoding, if a byte has high-bit value 0, it is safe for us to use it as an ASCII codepoint.
 
@@ -20,7 +20,7 @@ The ASCII table is as the following.
 
 The `$` sign has the codepoint with decimal value 37 and, equivalently, the binary value 00100100, where the high-bit is 0.
 
-### Multiple-byte Codepoints
+## Multiple-byte Codepoints
 
 When we use a modern text editor to type C++ source code, all string literals are encoded in UTF-8.
 
@@ -62,7 +62,7 @@ Converting this binary number into decimal, we get
 
 233
 
-Google "unicode 233" tells us this **is** the codepoint of `é`!
+Google tells us 233 **is** the codepoint of `é`!
 
 
 
